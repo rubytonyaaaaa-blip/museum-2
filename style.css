@@ -1474,3 +1474,39 @@ body:has(#chinese:target) .page-zh,body:has(.page-zh :target) .page-zh{display:b
 .classic-detail-dialog{font-family:"ABC Helveesti",Arial,"Microsoft YaHei",sans-serif}
 .classic-detail-dialog h2,.classic-detail-dialog h3,.classic-detail-dialog p{font-family:inherit}
 .classic-detail-dialog>img{object-fit:contain}
+
+/* ===== 标题悬停与点击变色 / SECTION TITLE EFFECTS =====
+   修改下方三个颜色值即可调整效果。仅影响指定的七类中英文标题。
+   :hover 为悬停；:focus 为点击后或键盘聚焦；:active 为按下瞬间。
+   点击后的颜色保持到标题失去焦点，不会保存到下次打开页面。 */
+.interactive-section-title {
+  --title-hover-color: #8b633e;   /* 悬停颜色 */
+  --title-click-color: #a44d2e;   /* 点击后颜色 */
+  --title-press-color: #653721;   /* 按下颜色 */
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  transition: color 200ms ease, transform 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .interactive-section-title:hover {
+    color: var(--title-hover-color);
+    transform: translateY(-2px);
+  }
+}
+.interactive-section-title:focus {
+  color: var(--title-click-color);
+}
+.interactive-section-title:active {
+  color: var(--title-press-color);
+  transform: translateY(0);
+}
+.interactive-section-title:focus-visible {
+  outline: 2px solid var(--title-hover-color);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .interactive-section-title { transition: none; }
+  .interactive-section-title:hover { transform: none; }
+}
